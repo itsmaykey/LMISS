@@ -10,14 +10,12 @@ export class AuthService {
   constructor() { }
 
   setToken(token: string, expiresIn: number): void {
-   const expirationDate = new Date().getTime() + expiresIn * 3600;
+  const expirationDate = Date.now() + expiresIn * 1000;
 
-  // Encrypt the token before storing
   const encryptedToken = CryptoJS.AES.encrypt(token, this.encryptionKey).toString();
-
   localStorage.setItem(this.tokenKey, encryptedToken);
   localStorage.setItem(this.tokenExpirationKey, expirationDate.toString());
-  }
+}
 getToken(): string | null {
   const expirationDate = localStorage.getItem(this.tokenExpirationKey);
   if (expirationDate && new Date().getTime() > +expirationDate) {
@@ -47,7 +45,7 @@ getToken(): string | null {
   // }
 
   clearToken(): void {
-    localStorage.removeItem(this.encryptionKey);
+    localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.tokenExpirationKey);
     localStorage.removeItem('userInfo');
     try {
